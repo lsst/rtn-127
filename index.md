@@ -33,7 +33,7 @@ It does not cover:
 ## Architecture
 
 The deployment consists of the following components:
-
+```{rst-class} technote-wide-content
 ```text
 User browser or CLI
         |
@@ -139,7 +139,7 @@ The user token audience is commonly `rucio`. Service tokens requested for FTS an
 ## Create the Rucio IdP secret
 
 Create `idpsecrets.json` locally, replacing all placeholders:
-
+```{rst-class} technote-wide-content
 ```json
 {
   "indigo": {
@@ -161,7 +161,7 @@ Create `idpsecrets.json` locally, replacing all placeholders:
 The top-level key, `indigo`, is the local Rucio nickname for the provider. It must match `oidc.admin_issuer` and the client’s configured OIDC provider name. The legacy `SCIM` object is retained for compatibility with Rucio versions that expect it.
 
 Validate the JSON and create the Kubernetes Secret:
-
+```{rst-class} technote-wide-content
 ```bash
 python3 -m json.tool idpsecrets.json >/dev/null
 
@@ -183,7 +183,7 @@ The following excerpts show the deployment-relevant settings. They are **not com
 In particular, the standard daemon chart does not start every daemon by default. The daemon replica counts must therefore be preserved explicitly.
 
 ### Server values
-
+```{rst-class} technote-wide-content
 ```yaml
 # values-server.yaml — relevant excerpt
 replicaCount: 1
@@ -249,7 +249,7 @@ The `expected_audience` value is specific to this deployment. Rucio’s normal u
 The `RUCIO_CFG_WEBUI_URLS` setting informs Rucio about the WebUI endpoint. It does not deploy the WebUI itself.
 
 ### Daemon values
-
+```{rst-class} technote-wide-content
 ```yaml
 # values-daemons.yaml — OIDC and conveyor excerpt
 useDeprecatedImplicitSecrets: false
@@ -332,14 +332,14 @@ Configuration supplied through both `config:` and `RUCIO_CFG_*` environment vari
 ## Install or upgrade Rucio
 
 Add the Rucio Helm repository:
-
+```{rst-class} technote-wide-content
 ```bash
 helm repo add rucio https://rucio.github.io/helm-charts
 helm repo update
 ```
 
 Install the server using the completed values file:
-
+```{rst-class} technote-wide-content
 ```bash
 helm upgrade --install rucio-server rucio/rucio-server \
   --namespace rucio \
@@ -396,7 +396,7 @@ The identity consists of:
 - `ISS`: the IAM token’s `iss` claim.
 
 Using an administrative Rucio identity, add the mapping:
-
+```{rst-class} technote-wide-content
 ```bash
 rucio-admin identity add \
   --account RUCIO_ACCOUNT \
@@ -442,7 +442,7 @@ Do not print its contents into terminal logs or CI output.
 ### Test user authentication
 
 Using a Rucio client compatible with the deployed server:
-
+```{rst-class} technote-wide-content
 ```bash
 rucio --auth-strategy oidc \
   --account RUCIO_ACCOUNT \
