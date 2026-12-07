@@ -34,6 +34,7 @@ It does not cover:
 
 The deployment consists of the following components:
 ```{rst-class} technote-wide-content
+```
 ```text
 User browser or CLI
         |
@@ -140,6 +141,7 @@ The user token audience is commonly `rucio`. Service tokens requested for FTS an
 
 Create `idpsecrets.json` locally, replacing all placeholders:
 ```{rst-class} technote-wide-content
+```
 ```json
 {
   "indigo": {
@@ -162,6 +164,7 @@ The top-level key, `indigo`, is the local Rucio nickname for the provider. It mu
 
 Validate the JSON and create the Kubernetes Secret:
 ```{rst-class} technote-wide-content
+```
 ```bash
 python3 -m json.tool idpsecrets.json >/dev/null
 
@@ -184,6 +187,7 @@ In particular, the standard daemon chart does not start every daemon by default.
 
 ### Server values
 ```{rst-class} technote-wide-content
+```
 ```yaml
 # values-server.yaml — relevant excerpt
 replicaCount: 1
@@ -250,6 +254,7 @@ The `RUCIO_CFG_WEBUI_URLS` setting informs Rucio about the WebUI endpoint. It do
 
 ### Daemon values
 ```{rst-class} technote-wide-content
+```
 ```yaml
 # values-daemons.yaml — OIDC and conveyor excerpt
 useDeprecatedImplicitSecrets: false
@@ -332,14 +337,14 @@ Configuration supplied through both `config:` and `RUCIO_CFG_*` environment vari
 ## Install or upgrade Rucio
 
 Add the Rucio Helm repository:
-```{rst-class} technote-wide-content
+
 ```bash
 helm repo add rucio https://rucio.github.io/helm-charts
 helm repo update
 ```
 
 Install the server using the completed values file:
-```{rst-class} technote-wide-content
+
 ```bash
 helm upgrade --install rucio-server rucio/rucio-server \
   --namespace rucio \
@@ -397,6 +402,7 @@ The identity consists of:
 
 Using an administrative Rucio identity, add the mapping:
 ```{rst-class} technote-wide-content
+```
 ```bash
 rucio-admin identity add \
   --account RUCIO_ACCOUNT \
@@ -412,7 +418,8 @@ Do not use the `root` account for ordinary end-user validation.
 ## Validation
 
 ### Check the unauthenticated server endpoint
-
+```{rst-class} technote-wide-content
+```
 ```bash
 curl --fail --silent --show-error \
   https://server.your.endpoint.com/ping
@@ -421,7 +428,8 @@ curl --fail --silent --show-error \
 A successful response confirms external routing and basic server availability, but not OIDC authentication.
 
 ### Check OIDC discovery
-
+```{rst-class} technote-wide-content
+```
 ```bash
 curl --fail --silent --show-error \
   "${IRIS_ISSUER%/}/.well-known/openid-configuration"
@@ -443,6 +451,7 @@ Do not print its contents into terminal logs or CI output.
 
 Using a Rucio client compatible with the deployed server:
 ```{rst-class} technote-wide-content
+```
 ```bash
 rucio --auth-strategy oidc \
   --account RUCIO_ACCOUNT \
